@@ -1,0 +1,5 @@
+{
+  "name": "company-second-brain-demo",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
