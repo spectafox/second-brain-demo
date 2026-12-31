@@ -13,6 +13,9 @@ Juniper Bay Home Services is a made-up company. Every name, number, email and ph
 4. Contact cards come from the staff list, never from the AI, so a phone number can't be made up.
 5. The notes it used light up on the map.
 
+## The map
+Notes cluster by department. Each small dot around a note is one real fact from it, so hovering a dot opens the note at that line. Positions are worked out once, before drawing, so nothing drifts.
+
 If the AI is busy or over its daily limit, a plain keyword search answers instead.
 
 ## Keeping it cheap and safe
@@ -24,6 +27,7 @@ If the AI is busy or over its daily limit, a plain keyword search answers instea
 | File | What it does |
 |---|---|
 | `public/notes.js` | The made-up company's notes and staff |
+| `public/site-nav.js` | The top bar, with links back to blakelearninglabs.com |
 | `public/app.js` | The page: ask, map, note cards, teach it something |
 | `public/search.js` | Keyword search, used for the examples and as the backup |
 | `worker/ask.js` | The AI's rules, the limits and the saved answers |
