@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { askBrain, tokenize } = require('../src/search.js');
-const { linksBetween } = require('../src/graph.js');
-const { COMPANY_NOTES: notes, COMPANY_QUESTIONS } = require('../src/notes.js');
+const { askBrain, tokenize } = require('../public/search.js');
+require('../public/notes.js');
+const { COMPANY_NOTES: notes, COMPANY_QUESTIONS } = globalThis;
 
 test('every suggested question has an answer', () => {
   for (const question of COMPANY_QUESTIONS) assert.ok(askBrain(notes, question), question);
@@ -34,10 +34,4 @@ test('synonyms and plurals match the words in the notes', () => {
 test('an added note can be asked about', () => {
   const more = { ...notes, 'Daily log': '# Daily log\n- 09:30 Parking code: 4471' };
   assert.match(askBrain(more, 'What is the parking code?').lines[0], /4471/);
-});
-
-test('links between notes are found', () => {
-  const edges = linksBetween({ A: 'see [[b]] and [[Missing]]', B: 'nothing' });
-  assert.deepStrictEqual(edges, [['A', 'B']]);
-  assert.ok(linksBetween(notes).length > 10);
 });

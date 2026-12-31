@@ -1,29 +1,41 @@
 # Company Second Brain (demo)
 
-Ask a company anything: procedures, onboarding, policies, numbers. It finds the answer in linked notes and says "not in the notes" instead of guessing.
+Ask a company anything: procedures, onboarding, policies, numbers, or who to call. An AI answers from the company's linked notes, shows which notes it used, and says so when it had to work something out.
 
 **Try it:** https://blakelearninglabs.com/second-brain
 
-Juniper Bay Home Services is a made-up company. Every name and number in the notes is invented.
+Juniper Bay Home Services is a made-up company. Every name, number, email and phone number is invented.
 
-## How the search works
-1. Splits every note into small facts: a "Label: value" line, a numbered list, or a plain line.
-2. Turns the question into keywords and maps synonyms ("PTO" means vacation).
-3. Scores each fact. Rare words count more, and a match in the label counts most.
-4. Answers only if the fact covers enough of the question. Otherwise it says it doesn't know.
+## How it answers
+1. The AI gets all 29 notes and a short set of rules: use the notes, show the math, never invent a number.
+2. Every answer carries one of three labels: **Straight from the notes**, **Worked out from the notes** or **Not in the notes**.
+3. The server checks the reply. It can't claim "from the notes" unless it names a real note.
+4. Contact cards come from the staff list, never from the AI, so a phone number can't be made up.
+5. The notes it used light up on the map.
+
+If the AI is busy or over its daily limit, a plain keyword search answers instead.
+
+## Keeping it cheap and safe
+- **Daily cap** for everyone together, and a per-visitor limit each minute.
+- **Repeat questions** are served from a saved answer for a day.
+- **Anything a visitor teaches it** stays in their browser.
 
 ## What's here
 | File | What it does |
 |---|---|
-| `src/search.js` | The question-answering engine |
-| `src/graph.js` | The map of how notes link, drawn on a canvas |
-| `src/app.js` | The page: ask, browse, add a note |
-| `src/notes.js` | The made-up company's notes |
-| `test/search.test.js` | Tests for the search and links |
+| `public/notes.js` | The made-up company's notes and staff |
+| `public/app.js` | The page: ask, map, note cards, teach it something |
+| `public/search.js` | Keyword search, used for the examples and as the backup |
+| `worker/ask.js` | The AI's rules, the limits and the saved answers |
+| `worker/reply.mjs` | Checks the AI's reply before anyone sees it |
+| `test/` | Tests for the search, the notes and the reply check |
 
-No libraries and no server. Open `index.html` to run it, or `npm test` to run the tests.
+## Run it
+- **Without AI:** open `public/index.html`. Keyword search answers.
+- **With AI:** `npm run dev` with a Cloudflare account (uses its Workers AI allowance).
+- **Tests:** `npm test`
 
 ## Why I built it
-New hires lose hours hunting for the one person who knows. One searchable set of notes fixes much of that. I use a bigger private version every day.
+New hires lose hours hunting for the one person who knows. One set of notes they can question fixes much of that. I use a bigger private version every day.
 
 Built by Daniel Blake with AI coding agents, [Blake Learning Labs](https://blakelearninglabs.com). All rights reserved.

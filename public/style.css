@@ -1,0 +1,108 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05060b;color:#eef0fa;font:400 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(45% 40% at 10% 0%,rgba(79,123,255,.28),transparent 70%),radial-gradient(40% 40% at 95% 10%,rgba(167,100,255,.22),transparent 70%),radial-gradient(50% 45% at 60% 110%,rgba(255,150,80,.14),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 60px}
+nav{display:flex;gap:10px;align-items:center;padding:14px 0;flex-wrap:wrap}
+nav span{flex:1}
+.pill,button{font:600 14px/1 inherit;font-family:inherit;color:#eef0fa;background:rgba(255,255,255,.04);border:1px solid rgba(167,139,250,.5);border-radius:99px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;cursor:pointer;transition:.2s}
+.pill:hover,button:hover{border-color:#5fe0ff;box-shadow:0 0 24px -6px rgba(95,224,255,.7)}
+.hot{background:linear-gradient(90deg,#5fe0ff,#a78bfa);color:#05060b;border-color:transparent}
+header{text-align:center;padding:34px 0 22px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.07;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#5fe0ff,#a78bfa 55%,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:#a9b1ca;margin:12px auto 0;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid rgba(255,255,255,.11);border-radius:22px;padding:20px;background:rgba(255,255,255,.045);box-shadow:0 30px 60px -40px rgba(110,120,255,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);min-width:0}
+.wide{grid-column:1/-1}
+.tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5fe0ff;margin-bottom:10px}
+input,textarea{width:100%;font:inherit;color:inherit;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;min-height:44px}
+input:focus,textarea:focus{outline:2px solid #5fe0ff}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+li{list-style:none;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);overflow-wrap:anywhere}
+li small,.muted{color:#9aa3bd;font-size:13px}
+li small{display:block}
+.quote{font-size:clamp(20px,3vw,28px);line-height:1.3;margin-bottom:14px}
+canvas{display:block;width:100%;height:440px;touch-action:none;cursor:grab}
+pre{white-space:pre-wrap;font:inherit;color:#d5daf0;max-height:320px;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:760px){.grid{grid-template-columns:1fr}canvas{height:360px}}
+#ask{display:flex;gap:10px}#ask input{font-size:18px;min-height:56px;flex:1;min-width:0}#ask button{min-height:56px;padding:0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{font-size:13px;font-weight:500;min-height:40px;padding:0 14px;text-align:left;line-height:1.25}
+#answer{margin-top:18px;padding:20px;border-radius:16px;background:rgba(95,224,255,.08);border:1px solid rgba(95,224,255,.35)}
+.a-label{color:#5fe0ff;font-size:14px;margin-bottom:6px}.a-big{font-size:clamp(20px,2.6vw,27px);line-height:1.35;margin-bottom:14px}.a-big.none{font-size:18px;margin:0}
+#answer ol{padding-left:22px;margin-bottom:14px}#answer ol li{list-style:decimal;border:0;padding:4px 0;font-size:17px}
+#answer button{font-size:13px}
+
+/* The one-screen layout: questions on the left, the map on the right. */
+.wrap{max-width:1480px;padding-bottom:28px}
+nav{padding:12px 0 0}
+header{padding:10px 0 14px}
+h1{font-size:clamp(28px,3.6vw,46px)}
+header p{margin-top:6px;max-width:none}
+.stage{display:grid;grid-template-columns:minmax(340px,5fr) minmax(0,8fr);gap:16px;height:max(500px,calc(100vh - 262px))}
+.stage .card{padding:18px;display:flex;flex-direction:column;min-height:0}
+.askbox{overflow:auto}
+.askbox,#note{scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.5) transparent}
+.tag{font-size:11px;letter-spacing:.16em}
+#ask button{padding:0 22px}
+#answer{margin-top:14px;padding:16px;font-size:17px;line-height:1.5}
+#answer ol{margin:10px 0 0}
+#answer ol li{font-size:16px}
+#answer.wait{color:#a9b1ca}
+.basis{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;margin-bottom:8px;background:rgba(94,234,165,.14);color:#7ff0ba}
+.basis.inferred{background:rgba(255,190,100,.14);color:#ffc878}
+.basis.none{background:rgba(255,255,255,.08);color:#c3cbe0}
+.person{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:14px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12)}
+.person i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 inherit;font-style:normal;color:#05060b;background:linear-gradient(135deg,#5fe0ff,#a78bfa)}
+.person b,.person small{display:block}
+.person small{color:#c3cbe0;font-size:14px;overflow-wrap:anywhere}
+.from{margin-top:12px;font-size:14px;color:#a9b1ca}
+.link{min-height:0;padding:0;border:0;border-radius:4px;background:none;color:#5fe0ff;font-size:14px;text-align:left;line-height:1.4;display:inline}
+.link:hover{box-shadow:none;text-decoration:underline}
+.try{margin-top:14px}
+.try .link{display:block;padding:5px 0;font-size:15px;color:#d5daf0}
+.try .link::before{content:"\2192\00a0\00a0";color:#5fe0ff}
+details{margin-top:auto;padding-top:14px;font-size:14px;color:#c3cbe0}
+summary{cursor:pointer;color:#a9b1ca}
+:focus-visible{outline:2px solid #5fe0ff;outline-offset:2px}
+
+.mapcard{position:relative;overflow:hidden;background:radial-gradient(60% 60% at 50% 48%,rgba(110,120,255,.17),transparent 75%),rgba(255,255,255,.03)}
+.maphead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.maphead .tag{margin:0;flex:1;white-space:nowrap}
+select{font:inherit;font-size:14px;color:#eef0fa;background:#12141f;border:1px solid rgba(167,139,250,.5);border-radius:10px;min-height:40px;padding:0 10px;max-width:100%}
+#map{flex:1;min-height:0;width:100%;height:auto;display:block}
+#map .edge{fill:none;stroke:#8f8cff;stroke-opacity:.26;stroke-width:1.4;transition:stroke-opacity .2s}
+#map .node{cursor:pointer;outline:none}
+#map .node text{fill:#e4e8f8;font-size:17px;text-anchor:middle;paint-order:stroke;stroke:#080912;stroke-width:5px;stroke-linejoin:round}
+#map .halo{opacity:.2;transition:opacity .2s}
+#map .hub text{font-size:21px;font-weight:700}
+#map.focus .edge{stroke-opacity:.08}
+#map.focus .node{opacity:.35}
+#map.focus .edge.on{stroke:#5fe0ff;stroke-opacity:.95;stroke-width:2.4}
+#map.focus .node.on{opacity:1}
+#map.focus .node.hit .halo{opacity:.6}
+#map.focus .node.hit text{fill:#fff;font-weight:700}
+#map .node:focus-visible .halo{opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#a9b1ca}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+#note{position:absolute;z-index:3;width:min(370px,calc(100% - 24px));max-height:62%;overflow:auto;padding:16px 18px;border-radius:16px;background:rgba(13,15,27,.97);border:1px solid rgba(95,224,255,.5);box-shadow:0 24px 60px -18px #000;font-size:14.5px;line-height:1.5;color:#d5daf0}
+#note[hidden]{display:none}
+#note:not(.pinned){pointer-events:none}
+#note h2{font-size:17px;color:#fff;padding-right:34px}
+#note h3{font-size:12px;letter-spacing:.06em;color:#5fe0ff;margin:10px 0 2px}
+#note p{margin:3px 0}
+#close{position:absolute;top:8px;right:8px;min-height:36px;width:36px;padding:0;justify-content:center;border:0;background:none;font-size:20px}
+#note:not(.pinned) #close{visibility:hidden}
+.built{margin-top:16px;display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;color:#c3cbe0;font-size:15px}
+.built p{flex:1 1 420px}
+@media(max-width:900px){
+  .stage{grid-template-columns:1fr;height:auto}
+  .askbox{overflow:visible}
+  nav .hot,.try .link:nth-child(n+4){display:none}
+  .mapcard .tag{flex:1 0 100%}
+  .mapcard{height:430px}
+  #map .node text{font-size:25px}
+  #map .node:not(.big):not(.hit) text{display:none}
+  #map .hub text{font-size:30px}
+  .legend{font-size:12px}
+}

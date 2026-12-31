@@ -1,6 +1,6 @@
 /*
  * Answers a question from a set of linked notes, entirely in the browser.
- * No AI bill, nothing sent anywhere, and no guessing: if the notes don't cover it, it returns null.
+ * It answers the example questions, and is the backup when the AI is busy. If the notes don't cover it, it returns null.
  *
  *   1. Split every note into small "facts" (a "Label: value" line, a numbered list, or a plain line).
  *   2. Turn the question into keywords, with synonyms mapped together ("PTO" -> "vacation").
